@@ -11,7 +11,6 @@ public record DadosListagemTopico(
         String autor,
         String curso
 ) {
-    // Construtor compacto para converter a Entidade em DTO
     public DadosListagemTopico(Topico topico) {
         this(topico.getId(), topico.getTitulo(), topico.getMensagem(),
                 topico.getDataCriacao(), topico.getStatus(),

@@ -41,8 +41,8 @@ public class TokenService {
             return JWT.require(algoritmo)
                     .withIssuer("API ForumHub")
                     .build()
-                    .verify(tokenJWT) // Valida a assinatura e expiração
-                    .getSubject();    // Retorna o login do usuário
+                    .verify(tokenJWT)
+                    .getSubject();
         } catch (JWTVerificationException exception) {
             throw new RuntimeException("Token JWT inválido ou expirado!");
         }

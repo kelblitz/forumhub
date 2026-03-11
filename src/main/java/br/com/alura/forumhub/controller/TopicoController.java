@@ -21,7 +21,6 @@ public class TopicoController {
     @PostMapping
     @Transactional
     public ResponseEntity cadastrar(@RequestBody @Valid DadosCadastroTopico dados) {
-        // Regra de Negócio: Verificar duplicados (Título e Mensagem)
         var jaExiste = repository.existsByTituloAndMensagem(dados.titulo(), dados.mensagem());
         if (jaExiste) {
             return ResponseEntity.badRequest().body("Erro: Já existe um tópico com o mesmo título e mensagem.");
@@ -43,7 +42,6 @@ public class TopicoController {
 
     @GetMapping("/{id}")
     public ResponseEntity detalhar(@PathVariable Long id) {
-        // Regra de Negócio: Verificar se o ID existe usando Optional
         var topicoOptional = repository.findById(id);
 
         if (topicoOptional.isPresent()) {
@@ -64,7 +62,6 @@ public class TopicoController {
 
         var topico = topicoOptional.get();
 
-        // Regra de Negócio: Mesma validação do cadastro para evitar duplicados na edição
         var jaExiste = repository.existsByTituloAndMensagem(dados.titulo(), dados.mensagem());
         if (jaExiste && (!topico.getTitulo().equals(dados.titulo()) || !topico.getMensagem().equals(dados.mensagem()))) {
             return ResponseEntity.badRequest().body("Erro: Já existe um tópico com este título e mensagem.");
@@ -78,17 +75,13 @@ public class TopicoController {
     @DeleteMapping("/{id}")
     @Transactional
     public ResponseEntity excluir(@PathVariable Long id) {
-        // 1. Busca o tópico pelo ID usando Optional para verificação
         var topicoOptional = repository.findById(id);
 
-        // 2. Regra de Negócio: Verificar se o tópico existe antes de tentar deletar
         if (topicoOptional.isPresent()) {
             repository.deleteById(id);
-            // 3. Retorna 204 No Content em caso de sucesso
+
             return ResponseEntity.noContent().build();
         }
-
-        // 4. Se o ID não for encontrado, retorna 404 Not Found
         return ResponseEntity.notFound().build();
     }
 }

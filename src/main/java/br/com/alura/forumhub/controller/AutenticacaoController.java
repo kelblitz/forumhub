@@ -82,7 +82,6 @@ public class AutenticacaoController {
     }*/
     @PostMapping
     public ResponseEntity efetuarLogin(@RequestBody @Valid DadosAutenticacao dados) {
-        // Esse código vai rodar dentro do Java, não no terminal
         var encoder = new BCryptPasswordEncoder();
         System.out.println("HASH GERADO: " + encoder.encode(dados.senha()));
 
@@ -94,8 +93,5 @@ public class AutenticacaoController {
         return ResponseEntity.ok(new DadosTokenJWT(tokenJWT));
     }
 
-
-
-    // Record para devolver o JSON {"token": "..."}
     public record DadosTokenJWT(String token) {}
 }
